@@ -24,9 +24,15 @@ const Layout = () => {
               <li>
                 <NavLink to="/profile">Profile</NavLink>
               </li>
-              <li>
-                <NavLink to="/upload">Upload</NavLink>
-              </li>
+              {user.role === 'admin' ? (
+                <>
+                  <li>
+                    <NavLink to="/upload">Upload</NavLink>
+                  </li>
+                </>
+              ) : (
+                <></>
+              )}
               <li>
                 <NavLink to="/logout">Logout</NavLink>
               </li>
