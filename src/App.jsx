@@ -4,12 +4,13 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import Home from './views/Home';
 import Profile from './views/Profile';
-import Upload from './views/Upload';
+import AddDish from './views/addDish';
 import Single from './views/Single';
 import Login from './views/Login';
 import Logout from './views/Logout';
 import Dishes from './views/Dishes';
 import './App.css';
+import ShoppingCart from './views/ShoppingCart';
 
 const App = () => {
   return (
@@ -29,14 +30,15 @@ const App = () => {
                 }
               />
               <Route
-                path="/upload"
+                path="/add"
                 element={
                   <ProtectedRoute>
-                    <Upload />
+                    <AddDish />
                   </ProtectedRoute>
                 }
               />
               <Route path="/single" element={<Single />} />
+              <Route path="/cart" element={<ShoppingCart />} />
               <Route path="/login" element={<Login />} />
               <Route
                 path="/logout"

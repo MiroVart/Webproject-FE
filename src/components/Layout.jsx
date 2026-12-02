@@ -19,6 +19,9 @@ const Layout = () => {
           <li className="">
             <NavLink to="/dishes">Dishes</NavLink>
           </li>
+          <li className="">
+            <NavLink to="/cart">Shopping Cart</NavLink>
+          </li>
           {user ? (
             <>
               <li>
@@ -27,7 +30,7 @@ const Layout = () => {
               {user.role === 'admin' ? (
                 <>
                   <li>
-                    <NavLink to="/upload">Upload</NavLink>
+                    <NavLink to="/add">Add dish</NavLink>
                   </li>
                 </>
               ) : (

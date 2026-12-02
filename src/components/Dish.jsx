@@ -1,6 +1,9 @@
 const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 import {useState, useEffect} from 'react';
 
+const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
+import {useState, useEffect} from 'react';
+
 const Dish = ({dish}) => {
   const [amount, setAmount] = useState(0);
   // const [cart, setCart] = useState([]);
@@ -66,6 +69,10 @@ const Dish = ({dish}) => {
   return (
     <div className="p-4">
       <h1>{dish.dish_name_en}</h1>
+      <img
+        src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
+        alt={'img placeholder'}
+      />
       <img
         src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
         alt={'img placeholder'}

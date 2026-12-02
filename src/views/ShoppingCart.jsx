@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+import React from 'react';
+
+>>>>>>> main
 const ShoppingCart = () => {
   return (
     <>
