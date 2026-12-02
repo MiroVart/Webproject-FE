@@ -1,8 +1,13 @@
+const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 const Dish = ({dish}) => {
-  // console.log(dish);
+  console.log(dish);
   return (
     <div className="p-4">
       <h1>{dish.dish_name_en}</h1>
+      <img
+        src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
+        alt={'img placeholder'}
+      />
       <p>Description: {dish.description_en}</p>
       <p>Calories: {dish.calories}</p>
       <p>Carbs: {dish.carbs}</p>
