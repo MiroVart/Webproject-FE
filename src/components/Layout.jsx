@@ -30,7 +30,7 @@ const Layout = () => {
               {user.role === 'admin' ? (
                 <>
                   <li>
-                    <NavLink to="/upload">Upload</NavLink>
+                    <NavLink to="/add">Add dish</NavLink>
                   </li>
                 </>
               ) : (

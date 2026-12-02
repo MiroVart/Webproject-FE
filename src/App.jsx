@@ -4,7 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import Home from './views/Home';
 import Profile from './views/Profile';
-import Upload from './views/Upload';
+import AddDish from './views/addDish';
 import Single from './views/Single';
 import Login from './views/Login';
 import Logout from './views/Logout';
@@ -30,10 +30,10 @@ const App = () => {
                 }
               />
               <Route
-                path="/upload"
+                path="/add"
                 element={
                   <ProtectedRoute>
-                    <Upload />
+                    <AddDish />
                   </ProtectedRoute>
                 }
               />

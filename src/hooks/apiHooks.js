@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchdata';
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
+//const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 
 const useDishes = () => {
   const [dishesArray, setDishesArray] = useState([]);
@@ -26,21 +27,38 @@ const useDishes = () => {
   }, []);
 
   const postDish = async (file, inputs, token) => {
-    const mediaData = {
-      title: inputs.title,
-      description: inputs.description,
-      filename: file.filename,
-      media_type: file.media_type,
-      filesize: file.filesize,
-    };
+    const formData = new FormData();
+    console.log(file);
+    console.log(inputs);
+    if (file) {
+      formData.append('file', file);
+    }
+
+    formData.append('dish_name_en', inputs.dish_name_en);
+    formData.append('dish_name_fi', inputs.dish_name_fi);
+    formData.append('type', inputs.type);
+    formData.append('weekday', inputs.weekday);
+    formData.append('price', inputs.price);
+    formData.append('calories', inputs.calories);
+    formData.append('carbs', inputs.carbs);
+    formData.append('fat', inputs.fat);
+    formData.append('saturated_fat', inputs.saturated_fat);
+    formData.append('protein', inputs.protein);
+    formData.append('fiber', inputs.fiber);
+    formData.append('allergens_en', inputs.allergens_en || '-');
+    formData.append('allergens_fi', inputs.allergens_fi || '-');
+    formData.append('description_en', inputs.description_en || '-');
+    formData.append('description_fi', inputs.description_fi || '-');
+    formData.append('available', inputs.available);
+    //formData.append('filename', file?.name || 'img-placeholder');
 
     const fetchOptions = {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
+        //'Content-Type': 'application/json',
         Authorization: 'Bearer ' + token,
       },
-      body: JSON.stringify(mediaData),
+      body: formData,
     };
 
     const dishResponse = await fetchData(
@@ -156,7 +174,7 @@ const useAuthentication = () => {
 
   return postLogin;
 };
-
+/*
 const useFile = () => {
   const postFile = async (file, token) => {
     const formData = new FormData();
@@ -168,12 +186,12 @@ const useFile = () => {
       body: formData,
     };
 
-    const fileData = await fetchData(RESTAURANT_API + '/upload', fetchOptions);
+    const fileData = await fetchData(RESTAURANT_FILE_UPLOAD, fetchOptions);
 
     return fileData;
   };
 
   return {postFile};
 };
-
-export {useDishes, useMedia, useUser, useAuthentication, useFile};
+*/
+export {useDishes, useMedia, useUser, useAuthentication /*, useFile*/};
