@@ -1,13 +1,8 @@
 const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 import {useState, useEffect} from 'react';
 
-const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
-import {useState, useEffect} from 'react';
-
 const Dish = ({dish}) => {
   const [amount, setAmount] = useState(0);
-  // const [cart, setCart] = useState([]);
-  // console.log(dish);
 
   const getCurrentCart = () => {
     let currentCart = JSON.parse(localStorage.getItem('cart'));
@@ -28,9 +23,6 @@ const Dish = ({dish}) => {
   useEffect(() => {
     const readStorage = () => {
       const currentCart = getCurrentCart();
-      // if (!currentCart) {
-      //   currentCart = [];
-      // }
       const dishInCart = findDish(currentCart);
       if (dishInCart) {
         setAmount(dishInCart.amount);
@@ -53,15 +45,15 @@ const Dish = ({dish}) => {
   };
 
   const removeFromCart = () => {
-    console.log('remove');
     if (amount > 0) {
       const oldCart = getCurrentCart();
-      const newCart = oldCart.map((d) =>
-        d.dish_id === dish.dish_id ? {...d, amount: d.amount - 1} : d,
-      );
-      newCart.filter((d) => d.amount > 0);
+      const newCart = oldCart
+        .map((d) =>
+          d.dish_id === dish.dish_id ? {...d, amount: d.amount - 1} : d,
+        )
+        .filter((d) => d.amount > 0);
 
-      localStorage.setItem('cart', JSON.stringify(newCart));
+      setCurrentCart(newCart);
       setAmount(amount - 1);
     }
   };
@@ -84,16 +76,23 @@ const Dish = ({dish}) => {
       <p>Saturated fat: {dish.saturated_fat}</p>
       <p>Protein: {dish.protein}</p>
       <p>Price: {dish.price}</p>
-      <p>In cart: {amount}</p>
+      {amount ? <p>In cart: {amount}</p> : <p>&nbsp;</p>}
       <div className="flex gap-4">
         <button
-          className="bg-red-500"
+          style={{padding: 0, lineHeight: 1}}
+          className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
           onClick={removeFromCart}
           disabled={amount < 1}
+          aria-label="Remove item"
         >
-          -
+          &minus;
         </button>
-        <button className="bg-green-500" onClick={addToCart}>
+        <button
+          style={{padding: 0, lineHeight: 1}}
+          className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
+          onClick={addToCart}
+          aria-label="Add item"
+        >
           +
         </button>
       </div>
