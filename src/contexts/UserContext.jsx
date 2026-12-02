@@ -49,6 +49,7 @@ const UserProvider = ({children}) => {
       navigate(location.pathname);
     } catch (e) {
       console.log(e.message);
+      localStorage.removeItem('token');
     }
   };
 

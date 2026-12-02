@@ -19,6 +19,9 @@ const Layout = () => {
           <li className="">
             <NavLink to="/dishes">Dishes</NavLink>
           </li>
+          <li className="">
+            <NavLink to="/cart">Shopping Cart</NavLink>
+          </li>
           {user ? (
             <>
               <li>
