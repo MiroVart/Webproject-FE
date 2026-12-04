@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {GiTakeMyMoney} from 'react-icons/gi';
 
 const ShoppingCart = () => {
   const [cart, setCart] = useState([]);
@@ -18,16 +19,31 @@ const ShoppingCart = () => {
     readStorage();
   }, []);
 
-  console.log(cart);
+  const placeOrder = () => {};
+
+  let totalPrice = 0;
+  cart.forEach((d) => {
+    totalPrice += d.price * d.dish_amount;
+  });
+
+  console.log(cart, totalPrice);
   return (
     <>
-      <h2>ShoppingCart</h2>
       {cart.length !== 0 ? (
-        cart.map((d) => (
-          <div key={d.dish_id}>
-            Dish_id: {d.dish_id} Dish amount: {d.amount}
-          </div>
-        ))
+        <div className="bg-white text-black p-4 content-center">
+          <h2>Your current order</h2>
+          {cart.map((d) => (
+            <div key={d.dish_id} className="content-center">
+              {d.dish_name_en} * {d.dish_amount}, unit price: {d.price} <br />
+              Total for this dish: {(d.price * d.dish_amount).toFixed(2)}€
+            </div>
+          ))}
+          Total: {totalPrice.toFixed(2)}€
+          <button className="flex" onClick={placeOrder}>
+            <GiTakeMyMoney size={24} />
+            Place order
+          </button>
+        </div>
       ) : (
         <div>Your shopping cart is empty.</div>
       )}

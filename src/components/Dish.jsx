@@ -1,5 +1,6 @@
 const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 import {useState, useEffect} from 'react';
+import {FaMinus, FaPlus} from 'react-icons/fa';
 
 const Dish = ({dish}) => {
   const [amount, setAmount] = useState(0);
@@ -38,7 +39,16 @@ const Dish = ({dish}) => {
       ? oldCart.map((d) =>
           d.dish_id === dish.dish_id ? {...d, amount: d.amount + 1} : d,
         )
-      : [...oldCart, {dish_id: dish.dish_id, amount: 1}];
+      : [
+          ...oldCart,
+          {
+            dishes_id: dish.dish_id,
+            dish_name_en: dish.dish_name_en,
+            dish_name_fi: dish.dish_name_fi,
+            price: dish.price,
+            dish_amount: 1,
+          },
+        ];
 
     setCurrentCart(newCart);
     setAmount(amount + 1);
@@ -49,9 +59,9 @@ const Dish = ({dish}) => {
       const oldCart = getCurrentCart();
       const newCart = oldCart
         .map((d) =>
-          d.dish_id === dish.dish_id ? {...d, amount: d.amount - 1} : d,
+          d.dish_id === dish.dish_id ? {...d, dish_amount: d.amount - 1} : d,
         )
-        .filter((d) => d.amount > 0);
+        .filter((d) => d.dish_amount > 0);
 
       setCurrentCart(newCart);
       setAmount(amount - 1);
@@ -79,21 +89,19 @@ const Dish = ({dish}) => {
       {amount ? <p>In cart: {amount}</p> : <p>&nbsp;</p>}
       <div className="flex gap-4">
         <button
-          style={{padding: 0, lineHeight: 1}}
           className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
           onClick={removeFromCart}
           disabled={amount < 1}
           aria-label="Remove item"
         >
-          &minus;
+          <FaMinus size={24} />
         </button>
         <button
-          style={{padding: 0, lineHeight: 1}}
           className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
           onClick={addToCart}
           aria-label="Add item"
         >
-          +
+          <FaPlus size={24} />
         </button>
       </div>
     </div>

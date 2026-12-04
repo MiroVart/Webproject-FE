@@ -1,6 +1,11 @@
 import {NavLink, Outlet} from 'react-router';
 import {useUserContext} from '../hooks/contextHooks';
 import {useEffect} from 'react';
+import {FaShoppingCart, FaHome} from 'react-icons/fa';
+import {IoRestaurant} from 'react-icons/io5';
+import {CiLogin, CiLogout} from 'react-icons/ci';
+import {CgProfile} from 'react-icons/cg';
+import {GrAddCircle} from 'react-icons/gr';
 
 const Layout = () => {
   const {user, handleAutoLogin} = useUserContext();
@@ -13,37 +18,51 @@ const Layout = () => {
     <div>
       <nav>
         <ul className="list-none m-0 p-0 overflow-hidden bg-gray-400 flex  *:block *:text-white *:text-center *:p-4 *:decoration-0 *:hover:bg-black">
-          <li className="">
-            <NavLink to="/">Home</NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/dishes">Dishes</NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/cart">Shopping Cart</NavLink>
-          </li>
+          <NavLink to="/" className="flex">
+            <li className="flex">
+              <FaHome size={24} /> &nbsp; Home
+            </li>
+          </NavLink>
+          <NavLink to="/dishes">
+            <li className="flex">
+              <IoRestaurant size={24} /> &nbsp; Dishes
+            </li>
+          </NavLink>
+          <NavLink to="/cart">
+            <li className="flex">
+              <FaShoppingCart size={24} /> &nbsp; Shopping Cart
+            </li>
+          </NavLink>
           {user ? (
             <>
-              <li>
-                <NavLink to="/profile">Profile</NavLink>
-              </li>
+              <NavLink to="/profile">
+                <li className="flex">
+                  <CgProfile size={24} /> &nbsp; My orders
+                </li>
+              </NavLink>
               {user.role === 'admin' ? (
                 <>
-                  <li>
-                    <NavLink to="/add">Add dish</NavLink>
-                  </li>
+                  <NavLink to="/add">
+                    <li className="flex">
+                      <GrAddCircle size={24} /> &nbsp; Add dish
+                    </li>
+                  </NavLink>
                 </>
               ) : (
                 <></>
               )}
-              <li>
-                <NavLink to="/logout">Logout</NavLink>
-              </li>
+              <NavLink to="/logout">
+                <li className="flex">
+                  <CiLogout size={24} /> &nbsp; Logout
+                </li>
+              </NavLink>
             </>
           ) : (
-            <li>
-              <NavLink to="/login">Login</NavLink>
-            </li>
+            <NavLink to="/login">
+              <li className="flex">
+                <CiLogin size={24} /> &nbsp; Login
+              </li>
+            </NavLink>
           )}
         </ul>
       </nav>

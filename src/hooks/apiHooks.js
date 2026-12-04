@@ -68,7 +68,118 @@ const useDishes = () => {
     return dishResponse;
   };
 
-  return {dishesArray, postDish};
+  const deleteDish = async (dishId, token) => {
+    return await fetchData(`${RESTAURANT_API}/dishes/${dishId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  };
+
+  const modifyDish = async (id, inputs, token) => {
+    const options = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(RESTAURANT_API + '/dishes/' + id, options);
+  };
+
+  return {dishesArray, postDish, deleteDish, modifyDish};
+};
+
+const useOrders = () => {
+  const [ordersArray, setOrdersArray] = useState([]);
+  useEffect(() => {
+    try {
+      const getOrders = async () => {
+        const orders = await fetchData(RESTAURANT_API + '/orders');
+        // console.log(dishFiles);
+        // const mediaFilesWithUsernames = await Promise.all(
+        //   mediaFiles.map(async (item) => {
+        //     const result = await fetchData(`${AUTH_API}/users/${item.user_id}`);
+        //     return {...item, username: result.username};
+        //   }),
+        // );
+
+        setOrdersArray(orders);
+      };
+      getOrders();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+
+  const postOrder = async (file, inputs, token) => {
+    const formData = new FormData();
+    console.log(file);
+    console.log(inputs);
+    if (file) {
+      formData.append('file', file);
+    }
+
+    formData.append('dish_name_en', inputs.dish_name_en);
+    formData.append('dish_name_fi', inputs.dish_name_fi);
+    formData.append('type', inputs.type);
+    formData.append('weekday', inputs.weekday);
+    formData.append('price', inputs.price);
+    formData.append('calories', inputs.calories);
+    formData.append('carbs', inputs.carbs);
+    formData.append('fat', inputs.fat);
+    formData.append('saturated_fat', inputs.saturated_fat);
+    formData.append('protein', inputs.protein);
+    formData.append('fiber', inputs.fiber);
+    formData.append('allergens_en', inputs.allergens_en || '-');
+    formData.append('allergens_fi', inputs.allergens_fi || '-');
+    formData.append('description_en', inputs.description_en || '-');
+    formData.append('description_fi', inputs.description_fi || '-');
+    formData.append('available', inputs.available);
+    //formData.append('filename', file?.name || 'img-placeholder');
+
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: formData,
+    };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders',
+      fetchOptions,
+    );
+    return orderResponse;
+  };
+
+  const deleteOrder = async (orderId, token) => {
+    return await fetchData(`${RESTAURANT_API}/orders/${orderId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  };
+
+  const modifyOrder = async (id, inputs, token) => {
+    const options = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(RESTAURANT_API + '/orders/' + id, options);
+  };
+
+  return {ordersArray, postOrder, deleteOrder, modifyOrder};
 };
 
 const useMedia = () => {
@@ -194,4 +305,10 @@ const useFile = () => {
   return {postFile};
 };
 */
-export {useDishes, useMedia, useUser, useAuthentication /*, useFile*/};
+export {
+  useDishes,
+  useOrders,
+  useMedia,
+  useUser,
+  useAuthentication /*, useFile*/,
+};

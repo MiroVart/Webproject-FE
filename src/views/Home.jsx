@@ -1,3 +1,6 @@
+import {TfiFacebook, TfiInstagram, TfiTwitter} from 'react-icons/tfi';
+import {IoLogoTwitch} from 'react-icons/io';
+
 const Home = () => {
   return (
     <>
@@ -19,8 +22,18 @@ const Home = () => {
             <li>Address: Kivikatu 1 A, 01234 Helsinki</li>
           </ul>
           <ul>
-            <li>Facebook: rBestFood123</li>
-            <li>Instagram: ourBestFoods123</li>
+            <li className="flex">
+              <TfiFacebook size={23} /> &nbsp; ourBestFood123
+            </li>
+            <li className="flex">
+              <TfiInstagram size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <IoLogoTwitch size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <TfiTwitter size={23} /> &nbsp; ourBestFoods123
+            </li>
           </ul>
         </div>
       </div>
