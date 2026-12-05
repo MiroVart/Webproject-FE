@@ -1,6 +1,7 @@
 import {NavLink, Outlet} from 'react-router';
 import {useUserContext} from '../hooks/contextHooks';
 import {useEffect} from 'react';
+import Weather from './Weather';
 import {FaShoppingCart, FaHome} from 'react-icons/fa';
 import {IoRestaurant} from 'react-icons/io5';
 import {CiLogin, CiLogout} from 'react-icons/ci';
@@ -17,53 +18,69 @@ const Layout = () => {
   return (
     <div>
       <nav>
-        <ul className="list-none m-0 p-0 overflow-hidden bg-gray-400 flex  *:block *:text-white *:text-center *:p-4 *:decoration-0 *:hover:bg-black">
-          <NavLink to="/" className="flex">
-            <li className="flex">
-              <FaHome size={24} /> &nbsp; Home
-            </li>
-          </NavLink>
-          <NavLink to="/dishes">
-            <li className="flex">
-              <IoRestaurant size={24} /> &nbsp; Dishes
-            </li>
-          </NavLink>
-          <NavLink to="/cart">
-            <li className="flex">
-              <FaShoppingCart size={24} /> &nbsp; Shopping Cart
-            </li>
-          </NavLink>
+        <ul className="list-none m-0 p-0 overflow-hidden bg-gray-900 *:inline-block *:text-white *:text-center *:p-3 *:decoration-0">
+          <li>
+            <NavLink to="/" className="hover:bg-amber-400 hover:text-black p-1">
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/dishes"
+              className="hover:bg-amber-400 hover:text-black p-1"
+            >
+              Dishes
+            </NavLink>
+          </li>
+          <li className="">
+            <NavLink to="/cart">Shopping Cart</NavLink>
+          </li>
           {user ? (
             <>
-              <NavLink to="/profile">
-                <li className="flex">
-                  <CgProfile size={24} /> &nbsp; My orders
-                </li>
-              </NavLink>
+              <li>
+                <NavLink
+                  to="/profile"
+                  className="hover:bg-amber-400 hover:text-black p-1"
+                >
+                  Profile
+                </NavLink>
+              </li>
               {user.role === 'admin' ? (
                 <>
-                  <NavLink to="/add">
-                    <li className="flex">
-                      <GrAddCircle size={24} /> &nbsp; Add dish
-                    </li>
-                  </NavLink>
+                  <li>
+                    <NavLink
+                      to="/add"
+                      className="hover:bg-amber-400 hover:text-black p-1"
+                    >
+                      Add dish
+                    </NavLink>
+                  </li>
                 </>
               ) : (
                 <></>
               )}
-              <NavLink to="/logout">
-                <li className="flex">
-                  <CiLogout size={24} /> &nbsp; Logout
-                </li>
-              </NavLink>
+              <li>
+                <NavLink
+                  to="/logout"
+                  className="hover:bg-amber-400 hover:text-black p-1"
+                >
+                  Logout
+                </NavLink>
+              </li>
             </>
           ) : (
-            <NavLink to="/login">
-              <li className="flex">
-                <CiLogin size={24} /> &nbsp; Login
-              </li>
-            </NavLink>
+            <li>
+              <NavLink
+                to="/login"
+                className="hover:bg-amber-400 hover:text-black p-1"
+              >
+                Login
+              </NavLink>
+            </li>
           )}
+          <li>
+            <Weather />
+          </li>
         </ul>
       </nav>
       <main>

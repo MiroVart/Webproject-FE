@@ -2,7 +2,23 @@ import {useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchdata';
 
 const RESTAURANT_API = import.meta.env.VITE_RESTAURANT_API;
-//const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
+const WEATHER_API = import.meta.env.VITE_WEATHER_API;
+
+const useWeather = () => {
+  const [weatherData, setWeatherData] = useState(null);
+  useEffect(() => {
+    try {
+      const getCurrentWeather = async () => {
+        const weather = await fetchData(WEATHER_API);
+        setWeatherData(weather);
+      };
+      getCurrentWeather();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+  return {weatherData};
+};
 
 const useDishes = () => {
   const [dishesArray, setDishesArray] = useState([]);
@@ -307,8 +323,8 @@ const useFile = () => {
 */
 export {
   useDishes,
-  useOrders,
   useMedia,
   useUser,
-  useAuthentication /*, useFile*/,
+  useAuthentication,
+  useWeather /*, useFile*/,
 };

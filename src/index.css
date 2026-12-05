@@ -151,9 +151,7 @@
   }
 
   nav .active {
-    background-color: rgb(0, 0, 0);
-    padding: 10px;
-    border-radius: 5px;
-    margin: 10px;
+    background-color: rgb(221, 173, 0);
+    color: black;
   }
 }

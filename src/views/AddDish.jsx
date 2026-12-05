@@ -51,8 +51,10 @@ const AddDish = () => {
   const {handleSubmit, handleInputChange, inputs} = useForm(doAdd, initValues);
 
   return (
-    <div className="bg-white text-black">
-      <h1>Add new dish</h1>
+    <div className="bg-gray-100 text-black">
+      <div className="text-3xl bg-amber-500 p-2">
+        <h1>Add new dish</h1>
+      </div>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="dish_name_en">Dish name (en)</label>
