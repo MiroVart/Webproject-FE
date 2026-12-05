@@ -1,6 +1,7 @@
 import {NavLink, Outlet} from 'react-router';
 import {useUserContext} from '../hooks/contextHooks';
 import {useEffect} from 'react';
+import Weather from './Weather';
 
 const Layout = () => {
   const {user, handleAutoLogin} = useUserContext();
@@ -12,36 +13,66 @@ const Layout = () => {
   return (
     <div>
       <nav>
-        <ul className="list-none m-0 p-0 overflow-hidden bg-gray-400 flex  *:block *:text-white *:text-center *:p-4 *:decoration-0 *:hover:bg-black">
-          <li className="">
-            <NavLink to="/">Home</NavLink>
+        <ul className="list-none m-0 p-0 overflow-hidden bg-gray-900 *:inline-block *:text-white *:text-center *:p-3 *:decoration-0">
+          <li>
+            <NavLink to="/" className="hover:bg-amber-400 hover:text-black p-1">
+              Home
+            </NavLink>
           </li>
-          <li className="">
-            <NavLink to="/dishes">Dishes</NavLink>
+          <li>
+            <NavLink
+              to="/dishes"
+              className="hover:bg-amber-400 hover:text-black p-1"
+            >
+              Dishes
+            </NavLink>
           </li>
           {user ? (
             <>
               <li>
-                <NavLink to="/profile">Profile</NavLink>
+                <NavLink
+                  to="/profile"
+                  className="hover:bg-amber-400 hover:text-black p-1"
+                >
+                  Profile
+                </NavLink>
               </li>
               {user.role === 'admin' ? (
                 <>
                   <li>
-                    <NavLink to="/add">Add dish</NavLink>
+                    <NavLink
+                      to="/add"
+                      className="hover:bg-amber-400 hover:text-black p-1"
+                    >
+                      Add dish
+                    </NavLink>
                   </li>
                 </>
               ) : (
                 <></>
               )}
               <li>
-                <NavLink to="/logout">Logout</NavLink>
+                <NavLink
+                  to="/logout"
+                  className="hover:bg-amber-400 hover:text-black p-1"
+                >
+                  Logout
+                </NavLink>
               </li>
             </>
           ) : (
             <li>
-              <NavLink to="/login">Login</NavLink>
+              <NavLink
+                to="/login"
+                className="hover:bg-amber-400 hover:text-black p-1"
+              >
+                Login
+              </NavLink>
             </li>
           )}
+          <li>
+            <Weather />
+          </li>
         </ul>
       </nav>
       <main>
