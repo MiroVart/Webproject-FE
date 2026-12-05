@@ -28,8 +28,11 @@ const RegisterForm = ({setDisplayLogin}) => {
 
   return (
     <>
-      <h2>Register</h2>
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        className="text-2xl text-black bg-amber-500 p-2"
+      >
+        <h2>Register an account</h2>
         <div>
           <label htmlFor="regname">Name</label>
           <input
@@ -41,6 +44,7 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="name"
             required
+            className="border-black"
           />
         </div>
         <div>
@@ -54,6 +58,7 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="username"
             required
+            className="border-black"
           />
         </div>
         <div>
@@ -67,6 +72,7 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="password"
             required
+            className="border-black"
           />
         </div>
         <div>
@@ -78,6 +84,7 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="email"
             required
+            className="border-black"
           />
         </div>
         <button type="submit">Register</button>

@@ -20,29 +20,37 @@ const Layout = () => {
       <nav>
         <ul className="list-none m-0 p-0 overflow-hidden bg-gray-900 *:inline-block *:text-white *:text-center *:p-3 *:decoration-0">
           <li>
-            <NavLink to="/" className="hover:bg-amber-400 hover:text-black p-1">
-              Home
+            <NavLink
+              to="/"
+              className="hover:bg-amber-400 hover:text-black p-1 flex"
+            >
+              <FaHome size={24} /> &nbsp; Home
             </NavLink>
           </li>
           <li>
             <NavLink
               to="/dishes"
-              className="hover:bg-amber-400 hover:text-black p-1"
+              className="hover:bg-amber-400 hover:text-black p-1 flex"
             >
-              Dishes
+              <IoRestaurant size={24} /> &nbsp; Dishes
             </NavLink>
           </li>
-          <li className="">
-            <NavLink to="/cart">Shopping Cart</NavLink>
+          <li>
+            <NavLink
+              to="/cart"
+              className="hover:bg-amber-400 hover:text-black p-1 flex"
+            >
+              <FaShoppingCart size={24} /> &nbsp; Shopping Cart
+            </NavLink>
           </li>
           {user ? (
             <>
               <li>
                 <NavLink
                   to="/profile"
-                  className="hover:bg-amber-400 hover:text-black p-1"
+                  className="hover:bg-amber-400 hover:text-black p-1 flex"
                 >
-                  Profile
+                  <CgProfile size={24} /> &nbsp; My page
                 </NavLink>
               </li>
               {user.role === 'admin' ? (
@@ -50,9 +58,9 @@ const Layout = () => {
                   <li>
                     <NavLink
                       to="/add"
-                      className="hover:bg-amber-400 hover:text-black p-1"
+                      className="hover:bg-amber-400 hover:text-black p-1 flex"
                     >
-                      Add dish
+                      <GrAddCircle size={24} /> &nbsp; Add dish
                     </NavLink>
                   </li>
                 </>
@@ -62,9 +70,9 @@ const Layout = () => {
               <li>
                 <NavLink
                   to="/logout"
-                  className="hover:bg-amber-400 hover:text-black p-1"
+                  className="hover:bg-amber-400 hover:text-black p-1 flex"
                 >
-                  Logout
+                  <CiLogout size={24} /> &nbsp; Logout
                 </NavLink>
               </li>
             </>
@@ -72,9 +80,9 @@ const Layout = () => {
             <li>
               <NavLink
                 to="/login"
-                className="hover:bg-amber-400 hover:text-black p-1"
+                className="hover:bg-amber-400 hover:text-black p-1 flex"
               >
-                Login
+                <CiLogin size={24} /> &nbsp; Login
               </NavLink>
             </li>
           )}

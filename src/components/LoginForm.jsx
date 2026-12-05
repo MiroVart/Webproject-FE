@@ -24,8 +24,11 @@ const LoginForm = () => {
   // console.log(inputs);
   return (
     <>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        className="text-2xl text-black bg-amber-500 p-2"
+      >
+        <h1>Login</h1>
         <div>
           <label htmlFor="loginuser">Username</label>
           <input
@@ -37,6 +40,7 @@ const LoginForm = () => {
             onChange={handleInputChange}
             autoComplete="username"
             required
+            className="border-black"
           />
         </div>
         <div>
@@ -50,6 +54,7 @@ const LoginForm = () => {
             onChange={handleInputChange}
             autoComplete="current-password"
             required
+            className="border-black"
           />
         </div>
         <button type="submit">Login</button>

@@ -115,13 +115,6 @@ const useOrders = () => {
     try {
       const getOrders = async () => {
         const orders = await fetchData(RESTAURANT_API + '/orders');
-        // console.log(dishFiles);
-        // const mediaFilesWithUsernames = await Promise.all(
-        //   mediaFiles.map(async (item) => {
-        //     const result = await fetchData(`${AUTH_API}/users/${item.user_id}`);
-        //     return {...item, username: result.username};
-        //   }),
-        // );
 
         setOrdersArray(orders);
       };
@@ -131,39 +124,14 @@ const useOrders = () => {
     }
   }, []);
 
-  const postOrder = async (file, inputs, token) => {
-    const formData = new FormData();
-    console.log(file);
-    console.log(inputs);
-    if (file) {
-      formData.append('file', file);
-    }
-
-    formData.append('dish_name_en', inputs.dish_name_en);
-    formData.append('dish_name_fi', inputs.dish_name_fi);
-    formData.append('type', inputs.type);
-    formData.append('weekday', inputs.weekday);
-    formData.append('price', inputs.price);
-    formData.append('calories', inputs.calories);
-    formData.append('carbs', inputs.carbs);
-    formData.append('fat', inputs.fat);
-    formData.append('saturated_fat', inputs.saturated_fat);
-    formData.append('protein', inputs.protein);
-    formData.append('fiber', inputs.fiber);
-    formData.append('allergens_en', inputs.allergens_en || '-');
-    formData.append('allergens_fi', inputs.allergens_fi || '-');
-    formData.append('description_en', inputs.description_en || '-');
-    formData.append('description_fi', inputs.description_fi || '-');
-    formData.append('available', inputs.available);
-    //formData.append('filename', file?.name || 'img-placeholder');
-
+  const postOrder = async (cartData, token) => {
     const fetchOptions = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: 'Bearer ' + token,
       },
-      body: formData,
+      body: JSON.stringify({items: cartData}),
     };
 
     const orderResponse = await fetchData(
@@ -323,6 +291,7 @@ const useFile = () => {
 */
 export {
   useDishes,
+  useOrders,
   useMedia,
   useUser,
   useAuthentication,

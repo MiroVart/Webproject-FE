@@ -1,7 +1,15 @@
 import {useUserContext} from '../hooks/contextHooks';
 import {useWeather} from '../hooks/apiHooks';
 import {TfiFacebook, TfiInstagram, TfiTwitter} from 'react-icons/tfi';
-import {IoLogoTwitch} from 'react-icons/io';
+import {
+  IoLogoTwitch,
+  IoLogoPinterest,
+  IoLogoXbox,
+  IoLogoPlaystation,
+  IoLogoWhatsapp,
+} from 'react-icons/io';
+// import {IoLogoWhatsapp} from 'react-icons/io5';
+import {BsNintendoSwitch} from 'react-icons/bs';
 
 const Home = () => {
   const {user} = useUserContext();
@@ -33,14 +41,14 @@ const Home = () => {
       <div className="bg-gray-900 p-2">
         <h2>Contact us or follow our media</h2>
         <div className="flex gap-3">
-          <ul>
+          <ul className="p-4">
             <li>Mail: restaurant@mail.com</li>
             <li>Phone: 01234567</li>
             <li>Address: Leiritie, 01234 Vantaa</li>
           </ul>
-          <ul>
+          <ul className="p-4">
             <li className="flex">
-              <TfiFacebook size={23} /> &nbsp; ourBestFood123
+              <TfiFacebook size={23} /> &nbsp; ourBestFoods123
             </li>
             <li className="flex">
               <TfiInstagram size={23} /> &nbsp; ourBestFoods123
@@ -48,8 +56,27 @@ const Home = () => {
             <li className="flex">
               <IoLogoTwitch size={23} /> &nbsp; ourBestFoods123
             </li>
+          </ul>
+          <ul className="p-4">
             <li className="flex">
               <TfiTwitter size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <IoLogoPinterest size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <IoLogoWhatsapp size={23} /> &nbsp; ourBestFoods123
+            </li>
+          </ul>
+          <ul className="p-4">
+            <li className="flex">
+              <IoLogoPlaystation size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <IoLogoXbox size={23} /> &nbsp; ourBestFoods123
+            </li>
+            <li className="flex">
+              <BsNintendoSwitch size={23} /> &nbsp; ourBestFoods123
             </li>
           </ul>
         </div>

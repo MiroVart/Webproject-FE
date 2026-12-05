@@ -8,14 +8,14 @@ const Dishes = () => {
   console.log(dishesArray);
   console.log(today);
   return (
-    <>
+    <div className="text-black bg-amber-500 p-2">
       <h1>Available Dishes</h1>
       <div className="flex">
         {dishesArray.map((dish) => (
           <Dish key={dish.dish_id} dish={dish} />
         ))}
       </div>
-    </>
+    </div>
   );
 };
 

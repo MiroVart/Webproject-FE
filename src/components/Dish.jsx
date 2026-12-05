@@ -26,7 +26,7 @@ const Dish = ({dish}) => {
       const currentCart = getCurrentCart();
       const dishInCart = findDish(currentCart);
       if (dishInCart) {
-        setAmount(dishInCart.amount);
+        setAmount(dishInCart.dish_amount);
       }
     };
     readStorage();
@@ -37,12 +37,14 @@ const Dish = ({dish}) => {
     const dishInCart = findDish(oldCart);
     const newCart = dishInCart
       ? oldCart.map((d) =>
-          d.dish_id === dish.dish_id ? {...d, amount: d.amount + 1} : d,
+          d.dish_id === dish.dish_id
+            ? {...d, dish_amount: d.dish_amount + 1}
+            : d,
         )
       : [
           ...oldCart,
           {
-            dishes_id: dish.dish_id,
+            dish_id: dish.dish_id,
             dish_name_en: dish.dish_name_en,
             dish_name_fi: dish.dish_name_fi,
             price: dish.price,
