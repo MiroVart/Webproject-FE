@@ -15,10 +15,10 @@ const Home = () => {
   const {user} = useUserContext();
   const {weatherData} = useWeather();
   return (
-    <>
+    <div id="home">
       <div className="text-3xl text-black bg-amber-500 p-2">
         {user ? (
-          weatherData?.current?.cloud_cover > 80 ? (
+          weatherData?.current?.cloud_cover < 20 ? (
             <h1>Have a sunny day, {user.name}!</h1>
           ) : weatherData?.current?.precipitation > 0.1 ? (
             <h1>It's a rainy day, {user.name}!</h1>
@@ -29,11 +29,32 @@ const Home = () => {
           <h1>Welcome to our restaurant!</h1>
         )}
       </div>
-      <img
-        src="img/FoodGroupsLP_804x482.jpg"
-        alt="A picture of delicious food"
-        className="w-screen"
-      />
+      <picture>
+        <source
+          media="(min-width: 1024px)"
+          srcset="img/ChatGPT-Image-Oct-9-2026-12_58_32-PM-1024x652.webp"
+          width="1280"
+          height="782"
+        />
+        <source
+          media="(min-width: 640px)"
+          srcset="img/FoodGroupsLP_804x482.jpg"
+          width="1023"
+          height="582"
+        />
+        <source
+          media="(min-width: 320px)"
+          srcset="img/illustration-of-indian-national-food-view-from-above-generative-ai-free-photo.jpg"
+          width="639"
+          height="380"
+        />
+        <img
+          src="img/illustration-of-indian-national-food-view-from-above-generative-ai-free-photo.jpg"
+          width="1024"
+          height="652"
+          alt="A picture of delicious food"
+        />
+      </picture>
       <p className="text-3xl text-black bg-amber-500 p-2">
         Are you hungry? Start by choosing one of our delicious foods made by
         professionals. Just pick any menu you want and we handle the rest.
@@ -81,7 +102,7 @@ const Home = () => {
           </ul>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 export default Home;
