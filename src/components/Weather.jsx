@@ -6,11 +6,11 @@ const Weather = () => {
     weatherData?.current_units?.temperature_2m || 'celsius';
   let weatherIcon = '';
   let altText = '';
-  if (weatherData?.current?.cloud_cover > 80) {
+  if (weatherData?.current?.cloud_cover < 20) {
     weatherIcon =
       'https://cdn.meteocons.com/3.0.0-next.10/svg-static/fill/clear-day.svg';
     altText = 'Clear';
-  } else if (weatherData?.current?.cloud_cover > 50) {
+  } else if (weatherData?.current?.cloud_cover < 80) {
     weatherData?.current?.precipitation >= 0.1
       ? ((weatherIcon =
           'https://cdn.meteocons.com/3.0.0-next.10/svg-static/fill/partly-cloudy-day-rain.svg'),
