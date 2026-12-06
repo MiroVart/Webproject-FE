@@ -61,7 +61,7 @@ const Home = () => {
       </p>
       <div className="bg-gray-900 p-2">
         <h2>Contact us or follow our media</h2>
-        <div className="flex gap-3">
+        <div className="list-none m-0 p-0 overflow-hidden bg-gray-900 *:inline-block *:text-white *:text-center *:p-3 *:decoration-0">
           <ul className="p-4">
             <li>Mail: restaurant@mail.com</li>
             <li>Phone: 01234567</li>
@@ -80,7 +80,7 @@ const Home = () => {
           </ul>
           <ul className="p-4">
             <li className="flex">
-              <TfiTwitter size={23} /> &nbsp; ourBestFoods123
+              <TfiTwitter size={23} /> &nbsp; Official-ourBestFoods123
             </li>
             <li className="flex">
               <IoLogoPinterest size={23} /> &nbsp; ourBestFoods123

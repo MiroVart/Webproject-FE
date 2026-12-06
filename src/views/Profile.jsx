@@ -1,9 +1,11 @@
 import {useEffect, useState} from 'react';
-import {useUser} from '../hooks/apiHooks';
+import {useUser, useOrders} from '../hooks/apiHooks';
 
 const Profile = () => {
-  const [user, setUser] = useState({});
   const {getUserByToken} = useUser();
+  const {myOrders} = useOrders();
+  const [user, setUser] = useState({});
+  const [orders, setOrders] = useState({});
 
   useEffect(() => {
     const getUserInfo = async () => {
@@ -13,11 +15,13 @@ const Profile = () => {
         console.log('token not found');
         return;
       }
-
       try {
         const user = await getUserByToken(token);
         console.log('profile user', user);
         setUser(user);
+
+        const orderData = await myOrders(user.user_id, token);
+        console.log('orderdata: ', orderData);
       } catch (error) {
         console.error(error.message);
       }
@@ -26,18 +30,23 @@ const Profile = () => {
   }, []);
 
   return (
-    <>
-      <button className="bg-black border-white p-5 hover:bg-blue-400 transition">
+    <div className="bg-gray-900 text-white">
+      {/* <button className="bg-black border-white p-5 hover:bg-blue-400 transition">
         Testinappula
-      </button>
-      <h2>{user.name}</h2>
-      <ul>
+      </button> */}
+      <div className="text-3xl text-black bg-amber-500 p-2">
+        <h1>My info</h1>
+      </div>
+      <ul className="p-4">
+        <li>Name: {user.name}</li>
         <li>Username: {user.username}</li>
         <li>Email: {user.email}</li>
-        <li>User level: {user.role}</li>
         <li>User id: {user.user_id}</li>
       </ul>
-    </>
+      <div className="text-3xl text-black bg-amber-500 p-2">
+        <h1>My orders</h1>
+      </div>
+    </div>
   );
 };
 

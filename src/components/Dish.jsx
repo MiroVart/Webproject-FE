@@ -91,7 +91,7 @@ const Dish = ({dish}) => {
       {amount ? <p>In cart: {amount}</p> : <p>&nbsp;</p>}
       <div className="flex gap-4">
         <button
-          className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
+          className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
           onClick={removeFromCart}
           disabled={amount < 1}
           aria-label="Remove item"
@@ -99,7 +99,7 @@ const Dish = ({dish}) => {
           <FaMinus size={24} />
         </button>
         <button
-          className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-black rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
+          className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
           onClick={addToCart}
           aria-label="Add item"
         >

@@ -12,14 +12,11 @@ const RegisterForm = ({setDisplayLogin}) => {
   };
 
   const doRegister = async (formData) => {
-    // console.log('HOOKIN palauttama formdata', formData);
     try {
       const result = await postRegistration(formData);
-      // console.log('registration result', result);
       alert('Registration successful, ' + result.message);
       setDisplayLogin(true);
     } catch (error) {
-      // console.log('Error', error);
       alert('Registration failed: ' + error.message);
     }
   };
@@ -27,14 +24,13 @@ const RegisterForm = ({setDisplayLogin}) => {
   const {handleInputChange, handleSubmit} = useForm(doRegister, initValues);
 
   return (
-    <>
-      <form
-        onSubmit={handleSubmit}
-        className="text-2xl text-black bg-amber-500 p-2"
-      >
-        <h2>Register an account</h2>
+    <div className="bg-gray-900 text-white">
+      <div className="text-3xl text-black bg-amber-500 p-2">
+        <h1>Register an account</h1>
+      </div>
+      <form onSubmit={handleSubmit} className="p-2">
         <div>
-          <label htmlFor="regname">Name</label>
+          <label htmlFor="regname">Name *</label>
           <input
             name="name"
             type="text"
@@ -44,11 +40,11 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="name"
             required
-            className="border-black"
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="reguser">Username</label>
+          <label htmlFor="reguser">Username *</label>
           <input
             name="username"
             type="text"
@@ -58,11 +54,11 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="username"
             required
-            className="border-black"
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="regpassword">Password</label>
+          <label htmlFor="regpassword">Password *</label>
           <input
             name="password"
             type="password"
@@ -72,11 +68,11 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="password"
             required
-            className="border-black"
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Email *</label>
           <input
             name="email"
             type="email"
@@ -84,12 +80,17 @@ const RegisterForm = ({setDisplayLogin}) => {
             onChange={handleInputChange}
             autoComplete="email"
             required
-            className="border-black"
+            className="bg-white text-black"
           />
         </div>
-        <button type="submit">Register</button>
+        <button
+          type="submit"
+          className="hover:bg-green-600 border border-b-8 border-white active:scale-95 transition"
+        >
+          Register
+        </button>
       </form>
-    </>
+    </div>
   );
 };
 

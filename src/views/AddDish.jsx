@@ -253,7 +253,7 @@ const AddDish = () => {
         />
         <button
           type="submit"
-          className="hover:bg-green-600"
+          className="hover:bg-green-600 border border-b-8 border-white active:scale-95 transition"
           //disabled={file && inputs.title.length > 3 ? false : true}
         >
           Add

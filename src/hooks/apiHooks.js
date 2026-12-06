@@ -25,16 +25,8 @@ const useDishes = () => {
   useEffect(() => {
     try {
       const getDishes = async () => {
-        const dishFiles = await fetchData(RESTAURANT_API + '/dishes');
-        // console.log(dishFiles);
-        // const mediaFilesWithUsernames = await Promise.all(
-        //   mediaFiles.map(async (item) => {
-        //     const result = await fetchData(`${AUTH_API}/users/${item.user_id}`);
-        //     return {...item, username: result.username};
-        //   }),
-        // );
-
-        setDishesArray(dishFiles);
+        const dishes = await fetchData(RESTAURANT_API + '/dishes');
+        setDishesArray(dishes);
       };
       getDishes();
     } catch (error) {
@@ -163,7 +155,24 @@ const useOrders = () => {
     return await fetchData(RESTAURANT_API + '/orders/' + id, options);
   };
 
-  return {ordersArray, postOrder, deleteOrder, modifyOrder};
+  const myOrders = async (id, token) => {
+    const fetchOptions = {
+      // method: 'POST',
+      headers: {
+        //'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders/user/' + id,
+      fetchOptions,
+    );
+    console.log(orderResponse);
+    return orderResponse;
+  };
+
+  return {ordersArray, postOrder, deleteOrder, modifyOrder, myOrders};
 };
 
 const useMedia = () => {

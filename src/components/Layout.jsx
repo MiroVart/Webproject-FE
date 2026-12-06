@@ -22,7 +22,7 @@ const Layout = () => {
           <li>
             <NavLink
               to="/"
-              className="hover:bg-amber-400 hover:text-black p-1 flex"
+              className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
             >
               <FaHome size={24} /> &nbsp; Home
             </NavLink>
@@ -30,7 +30,7 @@ const Layout = () => {
           <li>
             <NavLink
               to="/dishes"
-              className="hover:bg-amber-400 hover:text-black p-1 flex"
+              className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
             >
               <IoRestaurant size={24} /> &nbsp; Dishes
             </NavLink>
@@ -38,7 +38,7 @@ const Layout = () => {
           <li>
             <NavLink
               to="/cart"
-              className="hover:bg-amber-400 hover:text-black p-1 flex"
+              className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
             >
               <FaShoppingCart size={24} /> &nbsp; Shopping Cart
             </NavLink>
@@ -48,7 +48,7 @@ const Layout = () => {
               <li>
                 <NavLink
                   to="/profile"
-                  className="hover:bg-amber-400 hover:text-black p-1 flex"
+                  className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
                 >
                   <CgProfile size={24} /> &nbsp; My page
                 </NavLink>
@@ -58,7 +58,7 @@ const Layout = () => {
                   <li>
                     <NavLink
                       to="/add"
-                      className="hover:bg-amber-400 hover:text-black p-1 flex"
+                      className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
                     >
                       <GrAddCircle size={24} /> &nbsp; Add dish
                     </NavLink>
@@ -70,7 +70,7 @@ const Layout = () => {
               <li>
                 <NavLink
                   to="/logout"
-                  className="hover:bg-amber-400 hover:text-black p-1 flex"
+                  className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-150 transition"
                 >
                   <CiLogout size={24} /> &nbsp; Logout
                 </NavLink>
@@ -80,7 +80,7 @@ const Layout = () => {
             <li>
               <NavLink
                 to="/login"
-                className="hover:bg-amber-400 hover:text-black p-1 flex"
+                className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-150 transition"
               >
                 <CiLogin size={24} /> &nbsp; Login
               </NavLink>
