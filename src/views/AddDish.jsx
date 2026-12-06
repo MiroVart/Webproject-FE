@@ -51,27 +51,31 @@ const AddDish = () => {
   const {handleSubmit, handleInputChange, inputs} = useForm(doAdd, initValues);
 
   return (
-    <div className="bg-gray-100 text-black">
-      <div className="text-3xl bg-amber-500 p-2">
+    <div className="bg-gray-900 text-white">
+      <div className="text-3xl text-black bg-amber-500 p-2">
         <h1>Add new dish</h1>
       </div>
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="dish_name_en">Dish name (en)</label>
+          <label htmlFor="dish_name_en">Dish name (en) *</label>
           <input
             name="dish_name_en"
             type="text"
             id="dish_name_en"
+            required
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="dish_name_fi">Dish name (fi)</label>
+          <label htmlFor="dish_name_fi">Dish name (fi) *</label>
           <input
             name="dish_name_fi"
             type="text"
             id="dish_name_fi"
+            required
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -81,6 +85,7 @@ const AddDish = () => {
             rows={5}
             id="description_en"
             onChange={handleInputChange}
+            className="bg-white text-black"
           ></textarea>
         </div>
         <div>
@@ -90,6 +95,7 @@ const AddDish = () => {
             rows={5}
             id="description_fi"
             onChange={handleInputChange}
+            className="bg-white text-black"
           ></textarea>
         </div>
         <div>
@@ -99,6 +105,7 @@ const AddDish = () => {
             type="text"
             id="allergens_en"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -108,35 +115,42 @@ const AddDish = () => {
             type="text"
             id="allergens_fi"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="type">Type of course</label>
+          <label htmlFor="type">Type of course *</label>
           <input
             name="type"
             type="text"
             id="type"
+            required
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="weekday">Day</label>
+          <label htmlFor="weekday">Day *</label>
           <input
             name="weekday"
             type="text"
             id="weekday"
+            required
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
-          <label htmlFor="price">Price (€)</label>
+          <label htmlFor="price">Price (€) *</label>
           <input
             name="price"
             type="number"
             id="price"
             min="0"
             step="0.01"
+            required
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -147,6 +161,7 @@ const AddDish = () => {
             id="calories"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -157,6 +172,7 @@ const AddDish = () => {
             id="carbs"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -167,6 +183,7 @@ const AddDish = () => {
             id="fat"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -177,6 +194,7 @@ const AddDish = () => {
             id="saturated_fat"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -187,6 +205,7 @@ const AddDish = () => {
             id="protein"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -197,6 +216,7 @@ const AddDish = () => {
             id="fiber"
             min="0"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -208,6 +228,7 @@ const AddDish = () => {
             min="0"
             max="1"
             onChange={handleInputChange}
+            className="bg-white text-black"
           />
         </div>
         <div>
@@ -218,6 +239,7 @@ const AddDish = () => {
             id="file"
             accept="image/*, video/*"
             onChange={handleFileChange}
+            className="bg-white text-black"
           />
         </div>
         <img
@@ -231,6 +253,7 @@ const AddDish = () => {
         />
         <button
           type="submit"
+          className="hover:bg-green-600"
           //disabled={file && inputs.title.length > 3 ? false : true}
         >
           Add
