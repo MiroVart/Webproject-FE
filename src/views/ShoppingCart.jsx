@@ -1,10 +1,13 @@
 import {useEffect, useState} from 'react';
+import {useNavigate} from 'react-router';
 import {GiTakeMyMoney} from 'react-icons/gi';
 import {useOrders, useAuthentication} from '../hooks/apiHooks';
+import SingleOrder from '../components/SingleOrder';
 
 const ShoppingCart = () => {
+  const navigate = useNavigate();
   const [cart, setCart] = useState([]);
-  const [orders, setOrders] = useState([]);
+  const [unregisteredOrders, setUnregisteredOrders] = useState([]);
   const {postOrder} = useOrders();
   const postLogin = useAuthentication();
   const token = localStorage.getItem('token');
@@ -17,9 +20,9 @@ const ShoppingCart = () => {
     return currentCart;
   };
 
-  const setCurrentCart = (cart) => {
-    localStorage.setItem('cart', JSON.stringify(cart));
-  };
+  // const setCurrentCart = (cart) => {
+  //   localStorage.setItem('cart', JSON.stringify(cart));
+  // };
 
   // const findDish = (cart) => {
   //   return cart.find((d) => d.dish_id === dish.dish_id);
@@ -40,7 +43,7 @@ const ShoppingCart = () => {
   useEffect(() => {
     const readStorage = () => {
       setCart(getCurrentCart());
-      setOrders(getCurrentOrders());
+      setUnregisteredOrders(getCurrentOrders());
     };
     readStorage();
   }, []);
@@ -48,6 +51,7 @@ const ShoppingCart = () => {
   const placeOrder = async () => {
     try {
       let tok = localStorage.getItem('token');
+      // let unregOrders
       if (!tok) {
         const user = await postLogin({
           username: 'unregistered',
@@ -63,10 +67,22 @@ const ShoppingCart = () => {
       // console.log('Filtered', cartShortened, cart);
 
       const orderResult = await postOrder(cartShortened, tok);
-      console.log(orderResult);
+      // console.log(orderResult);
+      if (!token) {
+        let unregOrders = getCurrentOrders();
+        unregOrders.push(orderResult.result);
+        setCurrentOrders(unregOrders);
+        setUnregisteredOrders(unregOrders);
+      }
+      localStorage.removeItem('cart');
+      setCart([]);
     } catch (error) {
-      alert('Placing order failed: ', error);
+      alert('Placing order failed: ' + error.message);
     }
+  };
+
+  const buyButton = () => {
+    navigate('/dishes');
   };
 
   let totalPrice = 0;
@@ -74,32 +90,67 @@ const ShoppingCart = () => {
     totalPrice += d.price * d.dish_amount;
   });
 
-  console.log(cart, totalPrice);
+  // console.log('unregistered orders', unregisteredOrders);
   return (
     <div className="bg-gray-900 text-white">
-      <div className="text-3xl text-black bg-amber-500 p-2">
-        <h1>Your current order</h1>
-      </div>
       {cart.length !== 0 ? (
-        <div className="p-4">
-          {cart.map((d) => (
-            <div key={d.dish_id} className="">
-              {d.dish_name_en} * {d.dish_amount}, {d.price} each, dish total:{' '}
-              {(d.price * d.dish_amount).toFixed(2)}€
-            </div>
-          ))}
-          Total: {totalPrice.toFixed(2)}€
-          <button
-            className="flex border border-b-8 border-white active:scale-95 transition hover:bg-green-600"
-            onClick={placeOrder}
-          >
-            <GiTakeMyMoney size={24} /> &nbsp; Place order
-          </button>
-        </div>
+        <>
+          <div className="text-3xl text-black bg-amber-500 p-2">
+            <h1>Your current order</h1>
+          </div>
+          <div className="p-4">
+            {cart.map((d) => (
+              <div key={d.dish_id} className="">
+                {d.dish_name_en} * {d.dish_amount}, {d.price} each, dish total:{' '}
+                {(d.price * d.dish_amount).toFixed(2)}€
+              </div>
+            ))}
+            Total: {totalPrice.toFixed(2)}€
+            <button
+              className="flex border border-b-8 border-white active:scale-95 transition hover:bg-green-600"
+              onClick={placeOrder}
+            >
+              <GiTakeMyMoney size={24} /> &nbsp; Place order
+            </button>
+          </div>
+        </>
       ) : (
-        <div>Your shopping cart is empty.</div>
+        <div>
+          <div className="text-3xl text-black bg-amber-500 p-2">
+            <h1>Your shopping cart is empty.</h1>
+          </div>
+          <div className="p-4">
+            <button
+              className="flex border border-b-8 border-white active:scale-95 transition hover:bg-green-600 p-2"
+              onClick={buyButton}
+            >
+              <GiTakeMyMoney size={24} /> &nbsp; View dishes
+            </button>
+          </div>
+        </div>
       )}
-      {!token ? <div>Unregistered user orders:</div> : <></>}
+      {!token && unregisteredOrders.length > 0 ? (
+        <>
+          <div className="text-3xl text-black bg-amber-500 p-2">
+            <h1>Unregistered user orders on this device</h1>
+          </div>
+          {unregisteredOrders.map((order) => (
+            <>
+              Order id: {order.order_id}
+              <SingleOrder order={order} />
+            </>
+          ))}
+          {/* <div className="p-4 border-t border-gray-700">
+            <h2 className="text-xl text-amber-500">
+              Latest unregistered order
+            </h2>
+            <p>Order ID: {unregisteredOrders.at(-1).order_id}</p>
+            <p>Customer ID: {unregisteredOrders.at(-1).customer_id}</p>
+          </div> */}
+        </>
+      ) : (
+        <></>
+      )}
     </div>
   );
 };

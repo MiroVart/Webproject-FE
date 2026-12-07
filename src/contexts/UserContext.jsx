@@ -42,7 +42,7 @@ const UserProvider = ({children}) => {
     }
     try {
       const userData = await getUserByToken(token);
-      console.log('UserContext handleAutoLogin userData', userData);
+      // console.log('UserContext handleAutoLogin userData', userData);
       setUser(userData);
 
       // console.log('location', location, user, userData);

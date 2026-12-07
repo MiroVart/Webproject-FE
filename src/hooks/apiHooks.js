@@ -98,7 +98,22 @@ const useDishes = () => {
     return await fetchData(RESTAURANT_API + '/dishes/' + id, options);
   };
 
-  return {dishesArray, postDish, deleteDish, modifyDish};
+  const singleDishDetails = async (id) => {
+    // const fetchOptions = {
+    //   headers: {
+    //     Authorization: 'Bearer ' + token,
+    //   },
+    // };
+
+    const dishResponse = await fetchData(
+      RESTAURANT_API + '/dishes/' + id,
+      // fetchOptions,
+    );
+    console.log(dishResponse);
+    return dishResponse;
+  };
+
+  return {dishesArray, postDish, deleteDish, modifyDish, singleDishDetails};
 };
 
 const useOrders = () => {
@@ -157,9 +172,7 @@ const useOrders = () => {
 
   const myOrders = async (id, token) => {
     const fetchOptions = {
-      // method: 'POST',
       headers: {
-        //'Content-Type': 'application/json',
         Authorization: 'Bearer ' + token,
       },
     };
@@ -168,11 +181,33 @@ const useOrders = () => {
       RESTAURANT_API + '/orders/user/' + id,
       fetchOptions,
     );
-    console.log(orderResponse);
+    // console.log(orderResponse);
     return orderResponse;
   };
 
-  return {ordersArray, postOrder, deleteOrder, modifyOrder, myOrders};
+  const singleOrderDetails = async (id) => {
+    // const fetchOptions = {
+    //   headers: {
+    //     Authorization: 'Bearer ' + token,
+    //   },
+    // };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders/' + id,
+      // fetchOptions,
+    );
+    // console.log(orderResponse);
+    return orderResponse;
+  };
+
+  return {
+    ordersArray,
+    postOrder,
+    deleteOrder,
+    modifyOrder,
+    myOrders,
+    singleOrderDetails,
+  };
 };
 
 const useMedia = () => {
@@ -272,7 +307,7 @@ const useAuthentication = () => {
       RESTAURANT_API + '/auth/login',
       fetchOptions,
     );
-    console.log(loginResult);
+    // console.log(loginResult);
     return loginResult;
   };
 
