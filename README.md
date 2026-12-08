@@ -1,23 +1,71 @@
-# React + Vite
+# Ravintola web-sivu (full-stack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Aihe ja kohderyhmä
 
-Currently, two official plugins are available:
+- Sivusto, jonka käyttäjät voivat selata ravintolan menua ja tehdä tilauksia
+- Sivusto, jonka ylläpitäjät voivat hallita menu valikoimaa sekä käyttäjien tilauksia
+- Kohderyhmänä mobiililaitteen käyttäjät, jotka haluavat tehdä tilauksia tai selata menua
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Toiminnallisuudet
 
-## React Compiler
+### Etusivu
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- pääsivu, sisältää mm. näyttökoon mukaan vaihtuvan kuvan ja yhteystiedot
+- kaikille käyttäjille
+- kirjautuneelle käyttäjälle säähän perustuva tervetulo toivotus, kuten aurinkoista päivää "käyttäjänimi"
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### Menu sivu
 
-## Expanding the ESLint configuration
+- ruokalista, sisältää mm. nimen, hinnan, kuvan ja ravintoarvoja
+- kaikille käyttäjille
+- ylläpitäjälle myös hallintapainikkeet eli annosten muokkaus ja poistamispainikkeet
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Profiili sivu
 
-## Icons
+- kirjautuneelle käyttäjälle
+- sisältää mm. käyttäjänimen, sähköpostin sekä käyttäjän roolin
 
-[https://react-icons.github.io/react-icons/](https://react-icons.github.io/react-icons/)
+### Annosten lisäys sivu
+
+- vain ylläpitäjälle
+- annoksen tiedot täytetään lomakkeen kenttiin sekä annosta vastaava kuva
+
+### Tilausten hallinta sivu
+
+- vain ylläpitäjälle
+- tilaus/tilaukset merkitään noudetuiksi
+
+### Kirjautumis-/rekisteröitymissivu
+
+- käyttäjä kirjautuu sivulle joko omilla tunnuksilla tai rekisteröityy, jos käyttäjä ei ole kirjautunut sivulle aiemmin
+- kenttiin täytetään käyttäjätunnus ja salasana, rekisteröityessä täytetään myös sähköpostikenttä
+
+### Ulkoinen rajapinta
+
+- sää API, joka näyttää tämän hetkisen sään, lämpötilan celsiusasteina sekä säätyypin, ravintolan sijainnissa
+- kaikille käyttäjille
+- navigointipalkin viimeinen elementti, ei klikattava
+
+## Testaaminen
+
+### Testikäyttäjät:
+
+### Miten käyttäjä voi tehdä tilauksen?
+
+Navigoi Dishes-sivulle ja valitse sieltä tuote, jonka haluat tilata. Paina "Add to cart". Kun olet valmis, avaa ostoskori. Sieltä löytyy valitsemasi tuote/tuotteet. Painettuasi tilausnappia tilaustiedot ilmestyvät Profiili-sivulle (kirjautunut käyttäjä).
+
+### Miten ylläpitäjä voi lisätä annoksia?
+
+Kirjaudu sisään ylläpitäjän tunniksilla. Navigoi Add dish -sivulle ja täytä lomake, vähintään tähdellä merkityt kohdat, ja paina "Add". Navigoi Dishes-sivulle, josta löytyy uuden annoksen tiedot.
+
+### Miten ylläpitäjä voi hallita annoksia?
+
+Kirjaudu sisään ylläpitäjän tunniksilla. Navigoi Dishes-sivulle, josta löytyy painikkeet annoksen muokkaamiselle sekä poistamiselle. Jos painat muokkauspainiketta, päädyt lomakkeeseen, johon teet muutokset. Kun tallennat muutokset, ne näkyvät Dishes-sivulla. Jos painat poista painiketta ja vahvistat poistamisen, annos poistuu valikoimasta.
+
+### Miten ylläpitäjä voi hallita tilauksia?
+
+Kirjaudu sisään ylläpitäjän tunniksilla. Navigoi "Manage orders" -sivulle, josta löytyvät kaikkien käyttäjien tilaukset. Painamalla "Noudettu" painiketta tilauksen kohdalla, tilauksen status on noudettu, jonka tilauksen tehnyt käyttäjä näkee Profiili-sivulla.
+
+## Wireframe-kuvat
+
+https://trello.com/c/3ZabRY7E/32-img20261106150521jpg
