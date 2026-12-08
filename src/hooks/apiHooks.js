@@ -109,7 +109,7 @@ const useDishes = () => {
       RESTAURANT_API + '/dishes/' + id,
       // fetchOptions,
     );
-    console.log(dishResponse);
+    // console.log(dishResponse);
     return dishResponse;
   };
 

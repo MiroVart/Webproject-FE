@@ -98,20 +98,23 @@ const ShoppingCart = () => {
           <div className="text-3xl text-black bg-amber-500 p-2">
             <h1>Your current order</h1>
           </div>
-          <div className="p-4">
-            {cart.map((d) => (
-              <div key={d.dish_id} className="">
-                {d.dish_name_en} * {d.dish_amount}, {d.price} each, dish total:{' '}
-                {(d.price * d.dish_amount).toFixed(2)}€
-              </div>
-            ))}
-            Total: {totalPrice.toFixed(2)}€
-            <button
-              className="flex border border-b-8 border-white active:scale-95 transition hover:bg-green-600"
-              onClick={placeOrder}
-            >
-              <GiTakeMyMoney size={24} /> &nbsp; Place order
-            </button>
+          <div className="p-4 flex">
+            <div className="p-2 rounded border border-gray-300">
+              {cart.map((d) => (
+                <div key={d.dish_id} className="">
+                  {d.dish_name_en} * {d.dish_amount}, {d.price} each, dish
+                  total: {(d.price * d.dish_amount).toFixed(2)}€
+                </div>
+              ))}
+            </div>
+            <div className="">
+              <button
+                className="m-4 flex border border-b-8 border-white active:scale-95 transition hover:bg-green-600"
+                onClick={placeOrder}
+              >
+                <GiTakeMyMoney size={24} /> &nbsp; Place order
+              </button>
+            </div>
           </div>
         </>
       ) : (
@@ -134,19 +137,14 @@ const ShoppingCart = () => {
           <div className="text-3xl text-black bg-amber-500 p-2">
             <h1>Unregistered user orders on this device</h1>
           </div>
-          {unregisteredOrders.map((order) => (
-            <>
-              Order id: {order.order_id}
-              <SingleOrder order={order} />
-            </>
-          ))}
-          {/* <div className="p-4 border-t border-gray-700">
-            <h2 className="text-xl text-amber-500">
-              Latest unregistered order
-            </h2>
-            <p>Order ID: {unregisteredOrders.at(-1).order_id}</p>
-            <p>Customer ID: {unregisteredOrders.at(-1).customer_id}</p>
-          </div> */}
+          <div className="p-4">
+            {unregisteredOrders.map((order) => (
+              <div>
+                {/* Order id: {order.order_id} */}
+                <SingleOrder order={order} />
+              </div>
+            ))}
+          </div>
         </>
       ) : (
         <></>

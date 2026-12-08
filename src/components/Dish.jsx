@@ -4,6 +4,9 @@ import {FaMinus, FaPlus} from 'react-icons/fa';
 
 const Dish = ({dish}) => {
   const [amount, setAmount] = useState(0);
+  const today = new Date()
+    .toLocaleDateString('en-US', {weekday: 'short'})
+    .toLowerCase();
 
   const getCurrentCart = () => {
     let currentCart = JSON.parse(localStorage.getItem('cart'));
@@ -78,35 +81,40 @@ const Dish = ({dish}) => {
         src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
         alt={'img placeholder'}
       />
-      <img
+      {/* <img
         src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
         alt={'img placeholder'}
-      />
+      /> */}
       <p>Description: {dish.description_en}</p>
       <p>Calories: {dish.calories}</p>
       <p>Carbs: {dish.carbs}</p>
       <p>Fat: {dish.fat}</p>
       <p>Saturated fat: {dish.saturated_fat}</p>
       <p>Protein: {dish.protein}</p>
+      <p>Allergens: {dish.allergens_en}</p>
       <p>Price: {dish.price}</p>
       {amount ? <p>In cart: {amount}</p> : <p>&nbsp;</p>}
-      <div className="flex gap-4">
-        <button
-          className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
-          onClick={removeFromCart}
-          disabled={amount < 1}
-          aria-label="Remove item"
-        >
-          <FaMinus size={24} />
-        </button>
-        <button
-          className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
-          onClick={addToCart}
-          aria-label="Add item"
-        >
-          <FaPlus size={24} />
-        </button>
-      </div>
+      {dish.weekday === today ? (
+        <div className="flex gap-4">
+          <button
+            className="bg-red-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center disabled:bg-gray-400 hover:bg-red-600 active:scale-95 transition"
+            onClick={removeFromCart}
+            disabled={amount < 1}
+            aria-label="Remove item"
+          >
+            <FaMinus size={24} />
+          </button>
+          <button
+            className="bg-green-500 p-0 w-15 h-15 border border-b-8 border-white rounded-full text-5xl font-bold leading-none flex items-center justify-center hover:bg-green-600 active:scale-95 transition"
+            onClick={addToCart}
+            aria-label="Add item"
+          >
+            <FaPlus size={24} />
+          </button>
+        </div>
+      ) : (
+        <></>
+      )}
     </div>
   );
 };

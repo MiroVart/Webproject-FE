@@ -41,25 +41,24 @@ const SingleOrder = ({order}) => {
     }
   }, [orderData]);
 
+  let totalPrice = 0;
+  dishesData.forEach((d) => {
+    totalPrice += d.price * d.dish_amount;
+  });
+
   console.log(orderData, dishesData);
   return (
-    // <dialog open onClick={() => setItem(null)}>
-    //   <h3>{item.title}</h3>
-    //   {item.media_type.startsWith('image') ? (
-    //     <img src={item.filename} alt={item.description} />
-    //   ) : (
-    //     <video controls>
-    //       <source src={item.filename} />
-    //     </video>
-    //   )}
-    // </dialog>
-    <div>
-      {dishesData.map((d) => (
-        <div key={d.dish_id}>
-          {d.dish_name_en} * {d.dish_amount}, {d.price.toFixed(2)} each, dish
-          total: {(d.price * d.dish_amount).toFixed(2)}€
-        </div>
-      ))}
+    <div className="">
+      <div className="m-2 p-2 rounded border border-gray-300">
+        Order id: {order.order_id}
+        {dishesData.map((d) => (
+          <div key={d.dish_id}>
+            {d.dish_name_en} * {d.dish_amount}, {d.price.toFixed(2)} each, dish
+            total: {(d.price * d.dish_amount).toFixed(2)}€
+          </div>
+        ))}
+        Total: {totalPrice.toFixed(2)}€<button className="m-4">Pickup</button>
+      </div>
     </div>
   );
 };

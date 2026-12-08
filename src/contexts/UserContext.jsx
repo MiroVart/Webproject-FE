@@ -14,7 +14,7 @@ const UserProvider = ({children}) => {
   const handleLogin = async (credentials) => {
     try {
       const userData = await postLogin(credentials);
-      console.log('UserContext handleLogin', userData);
+      // console.log('UserContext handleLogin', userData);
       localStorage.setItem('token', userData.token);
       setUser(userData.user);
       navigate('/');
@@ -37,7 +37,7 @@ const UserProvider = ({children}) => {
   const handleAutoLogin = async () => {
     const token = localStorage.getItem('token');
     if (!token) {
-      console.log('no token found');
+      // console.log('no token found');
       return;
     }
     try {
