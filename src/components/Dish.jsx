@@ -39,8 +39,9 @@ const Dish = ({dish}) => {
 
   return (
     <div className="p-4">
-      <h1>{dish.dish_name_en}</h1>
+      <h1 className="mb-1 text-xl font-bold">{dish.dish_name_en}</h1>
       <img
+        className="mb-1 w-full aspect-video rounded object-cover"
         src={RESTAURANT_FILE_UPLOAD + '/' + dish.filename}
         alt={'img placeholder'}
       />
