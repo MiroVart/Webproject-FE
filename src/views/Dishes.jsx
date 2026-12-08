@@ -2,20 +2,54 @@ import {useState} from 'react';
 import {useDishes} from '../hooks/apiHooks';
 import Dish from '../components/Dish';
 
+const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
 const Dishes = () => {
   const {dishesArray} = useDishes();
-  const today = String(new Date()).slice(0, 3).toLowerCase();
-  console.log(dishesArray);
-  console.log(today);
+  const today = new Date()
+    .toLocaleDateString('en-US', {weekday: 'short'})
+    .toLowerCase();
+  const [selectedDay, setSelectedDay] = useState(today);
+
+  const visibleDishes = dishesArray.filter((dish) => {
+    const matchesDay =
+      selectedDay === 'all' ||
+      String(dish.weekday).toLowerCase().slice(0, 3) === selectedDay;
+    return matchesDay && dish.available !== 0 && dish.available !== false;
+  });
+
   return (
-    <>
-      <h1>Available Dishes</h1>
-      <div className="flex">
-        {dishesArray.map((dish) => (
-          <Dish key={dish.dish_id} dish={dish} />
+    <div className="p-4">
+      <h1 className="text-2xl mb-4 p3">Available Dishes</h1>
+
+      <select
+        value={selectedDay}
+        onChange={(e) => setSelectedDay(e.target.value)}
+        className="mb-4 rounded border border-gray-300 p-2"
+      >
+        <option value="all">All days</option>
+        {days.map((day) => (
+          <option key={day} value={day}>
+            {day.toUpperCase()}
+          </option>
         ))}
-      </div>
-    </>
+      </select>
+
+      {visibleDishes.length === 0 ? (
+        <p>No dishes available.</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleDishes.map((dish) => (
+            <div
+              key={dish.dish_id}
+              className="overflow-hidden rounded-lg border"
+            >
+              <Dish dish={dish} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 };
 
