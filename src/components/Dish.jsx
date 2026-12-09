@@ -1,9 +1,16 @@
 const RESTAURANT_FILE_UPLOAD = import.meta.env.VITE_RESTAURANT_FILE_UPLOAD;
 import {useState, useEffect} from 'react';
-import {FaMinus, FaPlus} from 'react-icons/fa';
+import {FaMinus, FaPlus, FaTrash, FaPencilAlt} from 'react-icons/fa';
+//import {useDishes} from '../hooks/apiHooks';
+import {useUserContext} from '../hooks/contextHooks';
+import {NavLink} from 'react-router';
+//import {useNavigate} from 'react-router';
 
-const Dish = ({dish}) => {
+const Dish = ({dish, setDish}) => {
   const [amount, setAmount] = useState(0);
+  const {user} = useUserContext();
+  //const {deleteDish} = useDishes();
+  //const navigate = useNavigate();
   const today = new Date()
     .toLocaleDateString('en-US', {weekday: 'short'})
     .toLowerCase();
@@ -72,7 +79,19 @@ const Dish = ({dish}) => {
       setAmount(amount - 1);
     }
   };
-
+  /*
+  const handleDelete = async (event) => {
+    event.stopPropagation();
+    if (!window.confirm('Do you want to delete this dish?')) return;
+    try {
+      const token = localStorage.getItem('token');
+      await deleteDish(dish.dish_id, token);
+      navigate('/');
+    } catch (error) {
+      console.log(error);
+    }
+  };
+*/
   return (
     <div className="p-4">
       <h1 className="mb-1 text-xl font-bold">{dish.dish_name_en}</h1>
@@ -111,6 +130,19 @@ const Dish = ({dish}) => {
           >
             <FaPlus size={24} />
           </button>
+          {user?.role === 'admin' ? (
+            <>
+              <NavLink to="/modify" state={{dish}} aria-label="Modify dish">
+                <FaPencilAlt size={24} />
+              </NavLink>
+
+              {/*<button onClick={handleDelete} aria-label="Delete dish">
+                <FaTrash size={24} />
+              </button>*/}
+            </>
+          ) : (
+            <></>
+          )}
         </div>
       ) : (
         <></>
