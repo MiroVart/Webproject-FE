@@ -130,20 +130,20 @@ const Dish = ({dish, setDish}) => {
           >
             <FaPlus size={24} />
           </button>
-          {user?.role === 'admin' ? (
-            <>
-              <NavLink to="/modify" state={{dish}} aria-label="Modify dish">
-                <FaPencilAlt size={24} />
-              </NavLink>
+        </div>
+      ) : (
+        <></>
+      )}
+      {user?.role === 'admin' ? (
+        <>
+          <NavLink to="/modify" state={{dish}} aria-label="Modify dish">
+            <FaPencilAlt size={24} />
+          </NavLink>
 
-              {/*<button onClick={handleDelete} aria-label="Delete dish">
+          {/*<button onClick={handleDelete} aria-label="Delete dish">
                 <FaTrash size={24} />
               </button>*/}
-            </>
-          ) : (
-            <></>
-          )}
-        </div>
+        </>
       ) : (
         <></>
       )}

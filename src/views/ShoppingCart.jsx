@@ -96,7 +96,9 @@ const ShoppingCart = () => {
       {cart.length !== 0 ? (
         <>
           <div className="text-3xl text-black bg-amber-500 p-2">
-            <h1>Your current order</h1>
+            <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+              Your current order
+            </h1>
           </div>
           <div className="p-4 flex">
             <div className="p-2 rounded border border-gray-300">
@@ -120,7 +122,9 @@ const ShoppingCart = () => {
       ) : (
         <div>
           <div className="text-3xl text-black bg-amber-500 p-2">
-            <h1>Your shopping cart is empty.</h1>
+            <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+              Your shopping cart is empty.
+            </h1>
           </div>
           <div className="p-4">
             <button
@@ -135,11 +139,13 @@ const ShoppingCart = () => {
       {!token && unregisteredOrders.length > 0 ? (
         <>
           <div className="text-3xl text-black bg-amber-500 p-2">
-            <h1>Unregistered user orders on this device</h1>
+            <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+              Unregistered user orders on this device
+            </h1>
           </div>
           <div className="p-4">
             {unregisteredOrders.map((order) => (
-              <div>
+              <div key={order.order_id}>
                 {/* Order id: {order.order_id} */}
                 <SingleOrder order={order} />
               </div>

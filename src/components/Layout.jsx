@@ -50,7 +50,8 @@ const Layout = () => {
                   to="/profile"
                   className="hover:bg-amber-400 hover:text-black p-1 flex active:scale-125 transition"
                 >
-                  <CgProfile size={24} /> &nbsp; My page
+                  <CgProfile size={24} /> &nbsp;{' '}
+                  {user.role === 'admin' ? 'Orders' : 'My orders'}
                 </NavLink>
               </li>
               {user.role === 'admin' ? (
