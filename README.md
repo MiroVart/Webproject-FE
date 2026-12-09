@@ -1,5 +1,9 @@
 # Ravintola web-sivu (full-stack)
 
+https://github.com/MiroVart/Webproject-BE/tree/main
+
+https://github.com/MiroVart/Webproject-FE/tree/main
+
 ## Aihe ja kohderyhmä
 
 - Sivusto, jonka käyttäjät voivat selata ravintolan menua ja tehdä tilauksia
@@ -47,6 +51,12 @@
 - navigointipalkin viimeinen elementti, ei klikattava
 
 ## Testaaminen
+
+Lataa zip-filet githubista ja pura ne omiin kansioihinsa
+aja npm install komento molemmissa kansioissa
+aja database-skripti Mariadb:ssä
+aja npm run dev komento molemmissa kansioissa
+avaa selain osoitteessa localhost:5173
 
 ### Testikäyttäjät:
 

@@ -30,7 +30,9 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-white">
       <div className="text-3xl text-black bg-amber-500 p-2">
-        <h1>My info</h1>
+        <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+          My info
+        </h1>
       </div>
       <ul className="p-4">
         <li>Name: {user.name}</li>

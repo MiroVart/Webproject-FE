@@ -37,7 +37,9 @@ const MyOrders = ({user}) => {
       {orders.length > 0 ? (
         <>
           <div className="text-3xl text-black bg-amber-500 p-2">
-            <h1>My orders</h1>
+            <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+              My orders
+            </h1>
           </div>
           <div className="p-4">
             {orders.map((order) => (

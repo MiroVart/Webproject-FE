@@ -13,7 +13,7 @@ const Login = () => {
       )}
       <button
         onClick={() => setDisplayLogin(!displayLogin)}
-        className="hover:bg-green-600 border border-b-8 border-white active:scale-95 transition"
+        className="m-4 hover:bg-green-600 border border-b-8 border-white active:scale-95 transition"
       >
         {displayLogin ? 'Not registered yet?' : 'I have an account already!'}
       </button>

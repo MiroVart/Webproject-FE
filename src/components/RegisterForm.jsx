@@ -26,7 +26,9 @@ const RegisterForm = ({setDisplayLogin}) => {
   return (
     <div className="bg-gray-900 text-white">
       <div className="text-3xl text-black bg-amber-500 p-2">
-        <h1>Register an account</h1>
+        <h1 className="mx-auto max-w-6xl text-3xl font-bold md:text-4xl text-center">
+          Register an account
+        </h1>
       </div>
       <form onSubmit={handleSubmit} className="p-2">
         <div>
