@@ -11,6 +11,7 @@ import Logout from './views/Logout';
 import Dishes from './views/Dishes';
 import './App.css';
 import ShoppingCart from './views/ShoppingCart';
+import ModifyDIsh from './views/ModifyDish';
 
 const App = () => {
   return (
@@ -48,6 +49,7 @@ const App = () => {
                   </ProtectedRoute>
                 }
               />
+              <Route path="/modify" element={<ModifyDIsh />} />
             </Route>
           </Routes>
         </UserProvider>
