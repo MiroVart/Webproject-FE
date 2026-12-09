@@ -5,7 +5,7 @@ import {useState} from 'react';
 const Login = () => {
   const [displayLogin, setDisplayLogin] = useState(true);
   return (
-    <>
+    <div className="min-h-screen bg-gray-900">
       {displayLogin ? (
         <LoginForm />
       ) : (
@@ -17,7 +17,7 @@ const Login = () => {
       >
         {displayLogin ? 'Not registered yet?' : 'I have an account already!'}
       </button>
-    </>
+    </div>
   );
 };
 

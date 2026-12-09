@@ -28,7 +28,7 @@ const Profile = () => {
   }, []);
 
   return (
-    <div className="bg-gray-900 text-white">
+    <div className="min-h-screen bg-gray-900 text-white">
       <div className="text-3xl text-black bg-amber-500 p-2">
         <h1>My info</h1>
       </div>
