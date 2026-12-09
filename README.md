@@ -50,6 +50,15 @@
 
 ### Testikäyttäjät:
 
+Ylläpitäjä
+Nimi: admin, salasana: retkijakkara
+
+Rekisteröitymätön käyttäjä
+Nimi: unregistered, salasana: potkukelkka
+
+Käyttäjä
+Nimi: johndoe, salasana: doedoedoe
+
 ### Miten käyttäjä voi tehdä tilauksen?
 
 Navigoi Dishes-sivulle ja valitse sieltä tuote, jonka haluat tilata. Paina "Add to cart". Kun olet valmis, avaa ostoskori. Sieltä löytyy valitsemasi tuote/tuotteet. Painettuasi tilausnappia tilaustiedot ilmestyvät Profiili-sivulle (kirjautunut käyttäjä).

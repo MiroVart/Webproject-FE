@@ -32,19 +32,19 @@ const Home = () => {
       <picture>
         <source
           media="(min-width: 1024px)"
-          srcset="img/ChatGPT-Image-Oct-9-2026-12_58_32-PM-1024x652.webp"
+          srcSet="img/ChatGPT-Image-Oct-9-2026-12_58_32-PM-1024x652.webp"
           width="1280"
           height="782"
         />
         <source
           media="(min-width: 640px)"
-          srcset="img/FoodGroupsLP_804x482.jpg"
+          srcSet="img/FoodGroupsLP_804x482.jpg"
           width="1023"
           height="582"
         />
         <source
           media="(min-width: 320px)"
-          srcset="img/illustration-of-indian-national-food-view-from-above-generative-ai-free-photo.jpg"
+          srcSet="img/illustration-of-indian-national-food-view-from-above-generative-ai-free-photo.jpg"
           width="639"
           height="380"
         />
