@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useUser} from '../hooks/apiHooks';
 import MyOrders from '../components/MyOrders';
+import AdminPanel from '../components/AdminPanel';
 
 const Profile = () => {
   const {getUserByToken} = useUser();
@@ -35,10 +36,11 @@ const Profile = () => {
         <li>Name: {user.name}</li>
         <li>Username: {user.username}</li>
         <li>Email: {user.email}</li>
-        <li>User id: {user.user_id}</li>
+        <li>Role: {user.role}</li>
       </ul>
+
       <div className="text-3xl text-black bg-amber-500">
-        <MyOrders user={user} />
+        {user.role === 'admin' ? <AdminPanel /> : <MyOrders user={user} />}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import {useOrders, useDishes} from '../hooks/apiHooks';
 
-const SingleOrder = ({order}) => {
+const SingleOrder = ({order, role}) => {
   const {singleOrderDetails} = useOrders();
   const {singleDishDetails} = useDishes();
   const [orderData, setOrderData] = useState([]);
@@ -41,23 +41,46 @@ const SingleOrder = ({order}) => {
     }
   }, [orderData]);
 
+  const doFinished = () => {};
+
+  const doPickup = () => {};
+
   let totalPrice = 0;
   dishesData.forEach((d) => {
     totalPrice += d.price * d.dish_amount;
   });
 
-  console.log(orderData, dishesData);
+  console.log(orderData, orderData[0]?.finished);
+  // console.log(dishesData);
+  // console.log(role);
   return (
-    <div className="">
+    <div className="p-2">
       <div className="m-2 p-2 rounded border border-gray-300">
-        Order id: {order.order_id}
+        Order id: {order.order_id} <br /> Customer id: {order.customer_id}
         {dishesData.map((d) => (
           <div key={d.dish_id}>
             {d.dish_name_en} * {d.dish_amount}, {d.price.toFixed(2)} each, dish
             total: {(d.price * d.dish_amount).toFixed(2)}€
           </div>
         ))}
-        Total: {totalPrice.toFixed(2)}€<button className="m-4">Pickup</button>
+        Total: {totalPrice.toFixed(2)}€
+        {role === 'admin' ? (
+          <button
+            className="m-4 disabled:bg-gray-400"
+            disabled={orderData[0]?.pickedup === 0}
+            onClick={doFinished}
+          >
+            Ready for pickup
+          </button>
+        ) : (
+          <button
+            className="m-4 disabled:bg-gray-400"
+            disabled={orderData[0]?.finished === 0}
+            onClick={doPickup}
+          >
+            Pickup
+          </button>
+        )}
       </div>
     </div>
   );

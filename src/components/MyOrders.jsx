@@ -41,7 +41,7 @@ const MyOrders = ({user}) => {
           </div>
           <div className="p-4">
             {orders.map((order) => (
-              <SingleOrder order={order} key={order.order_id} />
+              <SingleOrder order={order} key={order.order_id} role={'user'} />
             ))}
           </div>
         </>
