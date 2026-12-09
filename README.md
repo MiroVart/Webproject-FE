@@ -52,11 +52,11 @@ https://github.com/MiroVart/Webproject-FE/tree/main
 
 ## Testaaminen
 
-Lataa zip-filet githubista ja pura ne omiin kansioihinsa
-aja npm install komento molemmissa kansioissa
-aja database-skripti Mariadb:ssä
-aja npm run dev komento molemmissa kansioissa
-avaa selain osoitteessa localhost:5173
+- Lataa zip-filet githubista ja pura ne omiin kansioihinsa
+- aja npm install komento molemmissa kansioissa
+- aja database-skripti Mariadb:ssä
+- aja npm run dev komento molemmissa kansioissa
+- avaa selain osoitteessa localhost:5173
 
 ### Testikäyttäjät:
 
