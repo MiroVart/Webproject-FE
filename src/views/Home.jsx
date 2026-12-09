@@ -50,9 +50,9 @@ const Home = () => {
   };
 
   return (
-    <div id="home">
-      <div className="text-black bg-amber-500 p-1">
-        <h1 className="mx-auto max-w-6xl text-2xl font-bold md:text-4xl">
+    <div id="home" className="bg-gray-900">
+      <div className="text-black bg-amber-500 py-4">
+        <h1 className="mx-auto max-w-6xl text-2xl font-bold md:text-4xl text-center">
           {getGreeting()}
         </h1>
       </div>
@@ -77,7 +77,7 @@ const Home = () => {
           height="380"
         />
         <img
-          className="mx-auto w-full object-cover"
+          className="mx-auto"
           src="img/illustration-of-indian-national-food-view-from-above-generative-ai-free-photo.jpg"
           width="1024"
           height="652"
