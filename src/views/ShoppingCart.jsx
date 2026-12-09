@@ -139,7 +139,7 @@ const ShoppingCart = () => {
           </div>
           <div className="p-4">
             {unregisteredOrders.map((order) => (
-              <div>
+              <div key={order.order_id}>
                 {/* Order id: {order.order_id} */}
                 <SingleOrder order={order} />
               </div>
