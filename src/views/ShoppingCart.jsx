@@ -92,7 +92,7 @@ const ShoppingCart = () => {
 
   // console.log('unregistered orders', unregisteredOrders);
   return (
-    <div className="bg-gray-900 text-white">
+    <div className="bg-gray-900 text-white min-h-screen">
       {cart.length !== 0 ? (
         <>
           <div className="text-3xl text-black bg-amber-500 p-2">
