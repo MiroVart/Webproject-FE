@@ -1,22 +1,23 @@
 import {useEffect, useState} from 'react';
 import {useUser} from '../hooks/apiHooks';
+import MyOrders from '../components/MyOrders';
 
 const Profile = () => {
-  const [user, setUser] = useState({});
   const {getUserByToken} = useUser();
+  const [user, setUser] = useState({});
+  // const [orders, setOrders] = useState({});
 
   useEffect(() => {
     const getUserInfo = async () => {
       const token = localStorage.getItem('token');
-      console.log(token);
+      // console.log(token);
       if (!token) {
         console.log('token not found');
         return;
       }
-
       try {
         const user = await getUserByToken(token);
-        console.log('profile user', user);
+        // console.log('profile user', user);
         setUser(user);
       } catch (error) {
         console.error(error.message);
@@ -26,18 +27,20 @@ const Profile = () => {
   }, []);
 
   return (
-    <>
-      <button className="bg-black border-white p-5 hover:bg-blue-400 transition">
-        Testinappula
-      </button>
-      <h2>{user.name}</h2>
-      <ul>
+    <div className="bg-gray-900 text-white">
+      <div className="text-3xl text-black bg-amber-500 p-2">
+        <h1>My info</h1>
+      </div>
+      <ul className="p-4">
+        <li>Name: {user.name}</li>
         <li>Username: {user.username}</li>
         <li>Email: {user.email}</li>
-        <li>User level: {user.role}</li>
         <li>User id: {user.user_id}</li>
       </ul>
-    </>
+      <div className="text-3xl text-black bg-amber-500">
+        <MyOrders user={user} />
+      </div>
+    </div>
   );
 };
 

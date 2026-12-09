@@ -25,16 +25,8 @@ const useDishes = () => {
   useEffect(() => {
     try {
       const getDishes = async () => {
-        const dishFiles = await fetchData(RESTAURANT_API + '/dishes');
-        // console.log(dishFiles);
-        // const mediaFilesWithUsernames = await Promise.all(
-        //   mediaFiles.map(async (item) => {
-        //     const result = await fetchData(`${AUTH_API}/users/${item.user_id}`);
-        //     return {...item, username: result.username};
-        //   }),
-        // );
-
-        setDishesArray(dishFiles);
+        const dishes = await fetchData(RESTAURANT_API + '/dishes');
+        setDishesArray(dishes);
       };
       getDishes();
     } catch (error) {
@@ -84,7 +76,138 @@ const useDishes = () => {
     return dishResponse;
   };
 
-  return {dishesArray, postDish};
+  const deleteDish = async (dishId, token) => {
+    return await fetchData(`${RESTAURANT_API}/dishes/${dishId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  };
+
+  const modifyDish = async (id, inputs, token) => {
+    const options = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(RESTAURANT_API + '/dishes/' + id, options);
+  };
+
+  const singleDishDetails = async (id) => {
+    // const fetchOptions = {
+    //   headers: {
+    //     Authorization: 'Bearer ' + token,
+    //   },
+    // };
+
+    const dishResponse = await fetchData(
+      RESTAURANT_API + '/dishes/' + id,
+      // fetchOptions,
+    );
+    // console.log(dishResponse);
+    return dishResponse;
+  };
+
+  return {dishesArray, postDish, deleteDish, modifyDish, singleDishDetails};
+};
+
+const useOrders = () => {
+  const [ordersArray, setOrdersArray] = useState([]);
+  useEffect(() => {
+    try {
+      const getOrders = async () => {
+        const orders = await fetchData(RESTAURANT_API + '/orders');
+
+        setOrdersArray(orders);
+      };
+      getOrders();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+
+  const postOrder = async (cartData, token) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify({items: cartData}),
+    };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders',
+      fetchOptions,
+    );
+    return orderResponse;
+  };
+
+  const deleteOrder = async (orderId, token) => {
+    return await fetchData(`${RESTAURANT_API}/orders/${orderId}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  };
+
+  const modifyOrder = async (id, inputs, token) => {
+    const options = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(RESTAURANT_API + '/orders/' + id, options);
+  };
+
+  const myOrders = async (id, token) => {
+    const fetchOptions = {
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders/user/' + id,
+      fetchOptions,
+    );
+    // console.log(orderResponse);
+    return orderResponse;
+  };
+
+  const singleOrderDetails = async (id) => {
+    // const fetchOptions = {
+    //   headers: {
+    //     Authorization: 'Bearer ' + token,
+    //   },
+    // };
+
+    const orderResponse = await fetchData(
+      RESTAURANT_API + '/orders/' + id,
+      // fetchOptions,
+    );
+    // console.log(orderResponse);
+    return orderResponse;
+  };
+
+  return {
+    ordersArray,
+    postOrder,
+    deleteOrder,
+    modifyOrder,
+    myOrders,
+    singleOrderDetails,
+  };
 };
 
 const useMedia = () => {
@@ -184,7 +307,7 @@ const useAuthentication = () => {
       RESTAURANT_API + '/auth/login',
       fetchOptions,
     );
-    console.log(loginResult);
+    // console.log(loginResult);
     return loginResult;
   };
 
@@ -212,6 +335,7 @@ const useFile = () => {
 */
 export {
   useDishes,
+  useOrders,
   useMedia,
   useUser,
   useAuthentication,

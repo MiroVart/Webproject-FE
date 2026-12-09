@@ -10,6 +10,7 @@ import Login from './views/Login';
 import Logout from './views/Logout';
 import Dishes from './views/Dishes';
 import './App.css';
+import ShoppingCart from './views/ShoppingCart';
 
 const App = () => {
   return (
@@ -37,6 +38,7 @@ const App = () => {
                 }
               />
               <Route path="/single" element={<Single />} />
+              <Route path="/cart" element={<ShoppingCart />} />
               <Route path="/login" element={<Login />} />
               <Route
                 path="/logout"
