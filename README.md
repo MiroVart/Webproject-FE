@@ -60,14 +60,14 @@ https://github.com/MiroVart/Webproject-FE/tree/main
 
 ### Testikäyttäjät:
 
-Ylläpitäjä
-Nimi: admin, salasana: retkijakkara
-
-Rekisteröitymätön käyttäjä
-Nimi: unregistered, salasana: potkukelkka
-
-Käyttäjä
-Nimi: johndoe, salasana: doedoedoe
+Ylläpitäjä  
+Nimi: admin, salasana: retkijakkara  
+  
+Rekisteröitymätön käyttäjä  
+Nimi: unregistered, salasana: potkukelkka  
+  
+Käyttäjä  
+Nimi: john, salasana: doedoedoe  
 
 ### Miten käyttäjä voi tehdä tilauksen?
 
