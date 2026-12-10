@@ -75,7 +75,7 @@ Navigoi Dishes-sivulle ja valitse sieltä tuote, jonka haluat tilata. Paina "Add
 
 ### Miten ylläpitäjä voi lisätä annoksia?
 
-Kirjaudu sisään ylläpitäjän tunniksilla. Navigoi Add dish -sivulle ja täytä lomake, vähintään tähdellä merkityt kohdat, ja paina "Add". Navigoi Dishes-sivulle, josta löytyy uuden annoksen tiedot.
+Kirjaudu sisään ylläpitäjän tunniksilla. Navigoi Add dish -sivulle ja täytä lomake, vähintään tähdellä merkityt kohdat (day kohtaan mon-sun, type of course kohtaan starter, main tai dessert), ja paina "Add". Navigoi Dishes-sivulle, josta löytyy uuden annoksen tiedot.
 
 ### Miten ylläpitäjä voi hallita annoksia?
 
